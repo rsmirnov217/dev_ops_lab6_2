@@ -1,0 +1,37 @@
+
+PLAY [Install nginx with Virtual Hosts] ****************************************
+
+TASK [nginx-vhosts : Install nginx] ********************************************
+fatal: [10.0.2.17]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: runner@10.0.2.17: Permission denied (publickey,password).", "unreachable": true}
+ok: [10.0.2.16]
+ok: [10.0.2.18]
+
+TASK [nginx-vhosts : Copy nginx config from template] **************************
+ok: [10.0.2.18] => (item=etis.com)
+ok: [10.0.2.16] => (item=etis.com)
+ok: [10.0.2.18] => (item=fizfak.com)
+ok: [10.0.2.16] => (item=fizfak.com)
+ok: [10.0.2.18] => (item=mehmat.ru)
+ok: [10.0.2.16] => (item=mehmat.ru)
+
+TASK [nginx-vhosts : Create sites folders] *************************************
+ok: [10.0.2.16] => (item=etis.com)
+ok: [10.0.2.18] => (item=etis.com)
+ok: [10.0.2.16] => (item=fizfak.com)
+ok: [10.0.2.18] => (item=fizfak.com)
+ok: [10.0.2.16] => (item=mehmat.ru)
+ok: [10.0.2.18] => (item=mehmat.ru)
+
+TASK [nginx-vhosts : Copy index from template] *********************************
+ok: [10.0.2.18] => (item=etis.com)
+ok: [10.0.2.16] => (item=etis.com)
+ok: [10.0.2.16] => (item=fizfak.com)
+ok: [10.0.2.18] => (item=fizfak.com)
+ok: [10.0.2.16] => (item=mehmat.ru)
+ok: [10.0.2.18] => (item=mehmat.ru)
+
+PLAY RECAP *********************************************************************
+10.0.2.16                  : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+10.0.2.17                  : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+10.0.2.18                  : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
